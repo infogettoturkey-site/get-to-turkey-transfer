@@ -1,0 +1,26 @@
+const paths = {
+  plane:'<path d="M17 21v-8l4-3a1.8 1.8 0 0 0-2-3l-4 2-6-6H6l4 8-4 2-3-2-2 1 4 6 6-2 3 5z"/>',
+  car:'<path d="m5 11 2-5h10l2 5m-15 0h16v7H4zm2 7v2m12-2v2M7 14h2m6 0h2"/>',
+  taxi:'<path d="m5 11 2-4h10l2 4m-15 0h16v7H4zm2 7v2m12-2v2M7 14h2m6 0h2m-7-7V4h4v3"/>',
+  van:'<path d="M3 7h15l3 6v5H3zM3 12h17M8 7v5m6-5v5M6 18v2m12-2v2"/>',
+  bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 7h8M7 16h1m8 0h1M7 19v2m10-2v2"/>',
+  route:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8"/>',
+  pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  right:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  out:'<path d="M7 17 17 7M7 7h10v10"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  search:'<circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendar:'<rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v5m8-5v5M4 11h16"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m2 2a4 4 0 0 1 3 4v2"/>',
+  hotel:'<path d="M3 19V6m18 13v-7a3 3 0 0 0-3-3h-7v7M3 16h18"/><circle cx="7" cy="12" r="2"/>',
+  anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14m-4-9h8M4 14v2a8 5 0 0 0 16 0v-2m-16 0 3 2m13-2-3 2"/>',
+  cross:'<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>',
+  bag:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3m-6 3v7m6-7v7"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  check:'<path d="m5 12 4 4 10-10"/>',
+  wa:'<path d="M5 18 3 21l4-1a9 9 0 1 0-3-4z"/><path d="M8 8c.5 4 3 6.5 7 7l1-2-2-1-1 1a5 5 0 0 1-2-2l1-1-1-2z"/>'
+};
+export const icon = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
