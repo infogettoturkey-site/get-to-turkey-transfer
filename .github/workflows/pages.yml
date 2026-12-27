@@ -1,0 +1,54 @@
+name: Publish Transfer to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: transfer-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import staged local source
+        shell: bash
+        run: |
+          if [[ -f transfer-source-upload.zip ]]; then
+            printf '%s\n' '4ed5cf01089f4d09863fd9db5b460e00f2dbd82aae07a55f13ea488d4ecbd6bf  transfer-source-upload.zip' | sha256sum --check
+            unzip -q transfer-source-upload.zip
+            git add -- public src .gitignore build.mjs config.mjs package.json README.md
+            git rm -- transfer-source-upload.zip
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import local transfer platform files'
+            git push origin HEAD:main
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - run: node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
